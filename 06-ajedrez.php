@@ -1,59 +1,49 @@
-
-
-<?php
-/*
-
-$nombre = 'Ana';
-echo 'Bienvenido, ' . $nombre;
-*/
-?>
-
-
 <html>
+<head>
     <style>
         .par {
-            background-color:#ffff;
-            color:#000;
+            background-color: #ffffff;
+            color: #000;
         }
 
         .impar {
-            background-color:#000;
-            color:#fff;
+            background-color: #000000;
+            color: #fff;
         }
 
         table td {
             padding: 10px;
-            width:100px;
+            width: 50px;
+            height: 50px; /* Añadido para que sean cuadrados */
         }
-        </style>
-    <body>
+    </style>
+</head>
+<body>
 
-    <table border="1" >
-
+    <table border="1" cellspacing="0">
     <?php 
-        for ($i = 0; $i < 8 ; $i ++ ) {
+        // Bucle 1: Crea las 8 filas ($i)
+        for ($fila = 0; $fila < 8; $fila++) {
+            echo "<tr>";
 
-        if ($i %2 == 0) {
-            $class= "par";
-        } else {
-            $class= "impar";
-        }
-            echo "<tr class='".$class."'> 
-                    <td> Fila". $i . " </td>
-                    <td>".$i."</td> 
-                    <td>".$i."</td> 
-                 </tr>";
+            // Bucle 2: Crea las 8 columnas ($colmn) dentro de cada fila
+            for ($colmn = 0; $colmn < 8; $colmn++) {
+                
+                // Sumamos fila + columna para alternar el color
+                if (($fila + $colmn) % 2 == 0) {
+                    $class = "par";
+                } else {
+                    $class = "impar";
+                }
+
+                // Ponemos la clase en el <td> y lo dejamos vacío para que no salga texto
+                echo "<td class='" . $class . "'></td>";
+            }
+
+            echo "</tr>";
         }
     ?>
-
-    <?php
-        
-    ?>
-
     </table>
 
-
-    </body>
-
-
+</body>
 </html>

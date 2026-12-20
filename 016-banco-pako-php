@@ -1,0 +1,224 @@
+<?php
+
+
+
+/*
+
+
+
+### 7. **Sistema de Gestión de Cuentas Bancarias**
+
+
+
+Crea una clase `CuentaBancaria` con propiedades como `titular`, `saldo` y métodos para:
+
+
+
+- Depositar dinero.
+
+- Retirar dinero (solo si hay suficiente saldo).
+
+- Mostrar el saldo.
+
+
+
+Implementa una clase `Banco` que contenga un array de cuentas y métodos para:
+
+
+
+- Crear cuentas nuevas.
+
+- Transferir dinero entre cuentas.
+
+- Mostrar todas las cuentas con saldo menor a un monto dado.
+
+
+
+*/
+
+
+
+class CuentaBancaria{
+
+    public $titular;
+
+    private $saldo;
+
+
+
+    public function __construct($titular, $saldo){
+
+        if(trim($titular) === "" OR $saldo <= 0){
+
+            return false;
+
+        }
+
+        $this->titular = $titular;
+
+        $this->saldo = $saldo;
+
+    }
+
+
+
+    public function ingresar($cantidad){
+
+        if($cantidad <= 0){
+
+            return true;
+
+        }
+
+        $this->saldo = $this->saldo + $cantidad;
+
+    }
+
+
+
+    public function retirar($cantidad){
+
+        if($cantidad <= 0 OR $this->saldo - $cantidad <0){
+
+            return false;
+
+        }
+
+        $this->saldo = $this->saldo - $cantidad;
+
+    }
+
+
+
+    public function getSaldo(){
+
+        return $this->saldo;
+
+    }
+
+
+
+    public function setSaldo($saldo){
+
+        $this->saldo = $saldo;
+
+    }
+
+
+
+    public function mostrarSaldo(){
+
+        echo "El saldo de la cuenta de titular " . $this->titular . " es " . $this->saldo."<br>";
+
+    }
+
+
+
+}
+
+
+
+
+
+class Banco{
+
+    public $cuentas = array();
+
+
+
+    public function addCuenta($cuenta){
+
+        $this->cuentas[] = $cuenta;
+
+    }
+
+
+
+    public function transferir($titular1, $titular2, $cantidad){
+
+
+
+        // Qué cuenta es la del titular1
+
+        $array_cuenta_emisora = array_values(array_filter($this->cuentas, fn($c) => $c->titular === $titular1));
+
+        $cuenta_emisora = $array_cuenta_emisora[0];
+
+        $array_cuenta_receptora = array_values(array_filter($this->cuentas, fn($c) => $c->titular === $titular2));
+
+        $cuenta_receptora = $array_cuenta_receptora[0];
+
+
+
+        if($cuenta_emisora->getSaldo() < $cantidad){
+
+            return false;
+
+        }
+
+        else{
+
+            echo "ANTES:<br>";
+
+            $cuenta_emisora->mostrarSaldo();
+
+            $cuenta_receptora->mostrarSaldo();
+
+
+
+            $nuevo_saldo_emisora = $cuenta_emisora->getSaldo() - $cantidad;
+
+            $cuenta_emisora->setSaldo($nuevo_saldo_emisora);
+
+
+
+            $nuevo_saldo_receptora = $cuenta_receptora->getSaldo() + $cantidad;
+
+            $cuenta_receptora->setSaldo($nuevo_saldo_receptora);
+
+
+
+
+
+            echo "DESPUÉS: <br>";
+
+            echo "La cuenta de " . $titular1 . " ha enviado " . $cantidad .  " a la cuenta de " . $titular2."<br>";
+
+            $cuenta_emisora->mostrarSaldo();
+
+            $cuenta_receptora->mostrarSaldo();
+
+        }
+
+        
+
+
+
+    }
+
+
+
+
+
+
+
+    public function filtrado($cantidad){
+
+        echo "FILTRO: <br>";
+
+        $cuentas_filtradas = array_filter($this->cuentas, fn($cuenta) => $cuenta->getSaldo() < $cantidad);
+
+        foreach($cuentas_filtradas as $cuenta){
+
+            $cuenta->mostrarSaldo();
+
+        }
+
+    }
+
+}
+
+
+
+$c1 
+?>

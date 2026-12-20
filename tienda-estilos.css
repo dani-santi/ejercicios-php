@@ -1,0 +1,84 @@
+
+.producto {
+    width: 280px;
+    padding: 20px;
+    background-color: white;
+    border: 1px solid #dddddd;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    font-family: Arial, sans-serif;
+    transition: transform 0.3s;
+}
+
+.producto:hover {
+    transform: translateY(-5px);
+}
+
+.categoria {
+    display: inline-block;
+    background-color: #e0e7ff;
+    color: #4338ca;
+    padding: 6px 12px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.nombre {
+    font-size: 22px;
+    color: #222222;
+    margin: 15px 0;
+}
+
+.descripcion {
+    font-size: 14px;
+    color: #666666;
+    line-height: 1.6;
+}
+
+.precio {
+    font-size: 28px;
+    font-weight: bold;
+    color: #16a34a;
+    border-top: 1px solid #dddddd;
+    padding-top: 15px;
+    margin-bottom: 0;
+}
+
+.catalogo {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+}
+
+header, footer {
+    background: #efefef;
+    display: flex;
+    flex-wrap: nowrap;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 20px 0;
+    padding:40px 0;
+}
+
+header h1, header p {
+    margin:0;
+}
+
+.imagen-producto{
+    background-size: cover;
+    background-position: center;
+    height: 200px;
+    margin:10px 0;
+}
+
+footer {
+    background: #666;
+    color:white;
+    position: fixed;
+    bottom: 0;
+    width:100%;
+}

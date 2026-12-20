@@ -1,3 +1,5 @@
+
+
 <?php
 /*
 Ejercicio de PHP: Sistema de gestión de empleados
@@ -43,13 +45,13 @@ Métodos:
     - Sobreescribir mostrarInformacion()
     - Sobrescribir calcularSalario() para añadir las comisiones al salario base.
 
-
-
 Salario = SalarioBase + (Ventas*Comision)/100
 */
+
 ?>
 
 <?php
+
 //creamos clase PADRE -> EMPLEADO
 class Empleado {
     public $nombre;
@@ -88,17 +90,18 @@ class Programador extends Empleado {
         $this->precioHoraExtra = $precioHoraExtra;
     }
 
-    public function calcularSalario() { //calculamos salario = salario base (horas extras * horas extras)
+    public function calcularSalario() { //calculamos salario = salario base (horas extras * precio horas extras)
         $total =  $this->salarioBase + ($this->horasExtra * $this->precioHoraExtra);
         return $total;
     }
 
-    public function mostrarInformacion() { //actualizamos informacion
+    public function mostrarInformacion() {
         echo "Nombre: " . $this->nombre . "<br>"
-           .  "DNI: " . $this->dni . "<br>"
-           .  "Lenguaje: " . $this->lenguajeProgramacion . "<br>"
-           .  "Horas extra: " . $this->horasExtra . " H.<br>"
-           .  "Salario: " . $this->calcularSalario() . " € <br>";        
+            . "DNI: " . $this->dni . "<br>"
+            . "Lenguaje: " . $this->lenguajeProgramacion . "<br>"
+            . "Horas extra: " . $this->horasExtra . " Horas<br>"
+            . "Precio hora extra: " . $this->precioHoraExtra . " €<br>"
+            . "Salario: " . $this->calcularSalario() . " €<br>";
     }
 }
 

@@ -61,24 +61,24 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     Taller: <!--TALLER-->
     <select name="taller">
         <option value="">--Selecciona un taller --</option>
-        <?php foreach ($talleres as $tall) : ?>
-            <option value="<?php echo $tall; ?>" <?php echo $tall === $tallerSel ? "selected" : ""; ?>><?php echo $tall; ?></option>
+        <?php foreach ($talleres as $tallerElegido) : ?>
+            <option value="<?php echo $tallerElegido; ?>" <?php echo $tallerElegido === $tallerSel ? "selected" : ""; ?>><?php echo $tallerElegido; ?></option>
         <?php endforeach; ?>
     </select><br><br>
 
     Nivel: <!--NIVEL-->
-    <?php foreach ($niveles as $niv) : ?>
+    <?php foreach ($niveles as $nivelElegido) : ?>
         <label>
-            <input type="radio" name="nivel" value="<?php echo $niv; ?>" <?php echo $niv === $nivelSel ? "checked" : ""; ?>>
-            <?php echo $niv; ?>
+            <input type="radio" name="nivel" value="<?php echo $nivelElegido; ?>" <?php echo $nivelElegido === $nivelSel ? "checked" : ""; ?>>
+            <?php echo $nivelElegido; ?>
         </label>
     <?php endforeach; ?><br><br>
 
     Tecnologías: <!--TECNOLOGIA-->
-    <?php foreach ($tecnologias as $tec): ?>
+    <?php foreach ($tecnologias as $tecnoElegida): ?>
         <label>
-            <input type="checkbox" name="tecnologias[]" value="<?php echo $tec ?>" <?php echo in_array($tec, $tecSel) ? "checked" : ""; ?>>
-            <?php echo $tec ?>
+            <input type="checkbox" name="tecnologias[]" value="<?php echo $tecnoElegida ?>" <?php echo in_array($tecnoElegida, $tecSel) ? "checked" : ""; ?>>
+            <?php echo $tecnoElegida ?>
         </label>
     <?php endforeach; ?><br><br>
 
